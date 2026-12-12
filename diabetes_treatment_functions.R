@@ -121,7 +121,7 @@ set.seed(seed)
   
 # evaluation of simulation
 # glm = generalized linear model 
-simulation_models_evalulation <- function(simulation_df) {
+simulation_models_evaluation <- function(simulation_df) {
   pooled_model <- glm(A1C_controlled ~ treatment, 
                      data = simulation_df, 
                      family = binomial)
