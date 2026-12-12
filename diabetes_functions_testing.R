@@ -6,7 +6,7 @@
 #' @param - a simulation data frame based off race, drug status, and efficacy 
 #' (maximum glucose serum status and A1C levels) from the diabetic_data.csv.
 #' 
-#' @return - 
+#' @return - verifications of pooled and stratified.
 
 # load libraries
 library(testthat)
@@ -31,7 +31,7 @@ test_that("race_efficacy_simulation generates and returns
             expect_identical(simulation_1$max_glu_serum_controlled,
                              simulation_1$A1C_controlled, 
                              simulation_2$max_glu_serum_controlled,
-                             simulation_2$A1C_controlled,
+                             simulation_2$A1C_controlled
                              )
           })
 
