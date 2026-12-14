@@ -20,7 +20,7 @@ clean_diabetic_df <- diabetic_df %>%
   select(race, metformin, glimepiride, glipizide, 
          max_glu_serum, A1Cresult) %>% 
   
-  # grouping by race
+# grouping by race
   group_by(race) %>% 
   
   # filtering out NA equivalents
@@ -32,8 +32,8 @@ clean_diabetic_df <- diabetic_df %>%
          max_glu_serum != "None",
          A1Cresult != "None") %>% 
   
-  # categorizing provided entries of each selected drug to
-  # treated vs untreated
+# categorizing provided entries of each selected drug to
+# treated vs untreated
   mutate(
     metformin_treated = case_when(
       metformin %in% c("Steady", "Down", "Up") ~ "Treated",
@@ -47,8 +47,8 @@ clean_diabetic_df <- diabetic_df %>%
       glipizide %in% c("Steady", "Down", "Up") ~ "Treated",
       glipizide == "No" ~ "Untreated"),
     
-    # categorizing values of provided maximum glucose serum levels
-    # and A1C levels 
+# categorizing values of provided maximum glucose serum levels
+# and A1C levels 
     max_glu_serum_cateogries = case_when(
       max_glu_serum == "Norm" ~ "Normal",
       max_glu_serum == ">200" ~ "High",
@@ -59,7 +59,7 @@ clean_diabetic_df <- diabetic_df %>%
       A1Cresult == ">7" ~ "High",
       A1Cresult == ">8" ~ "Very High"))
 
-# write table summary as a csv file
+# table summary
 clean_diabetic_df %>%
   tbl_summary(
     by = race, 
@@ -98,8 +98,8 @@ race_efficacy_simulation <- function(n_pool = 500, seed = 1555) {
                each = n_pool),
     diabetes_treatment = rbinom(n_pool * 5, size = 1, prob = 0.5))
   
-  # defining variation of drug efficacy for all 5 racial groups in the data frame
-  # establishing random probability successes for each race
+# defining variation of drug efficacy for all 5 racial groups in the data frame
+# establishing random probability successes for each race
   simulation_df <- simulation_df %>%
     mutate(prob_success = case_when(
       race == "Caucasian" ~ if_else(diabetes_treatment == 1, 0.75, 0.20),
@@ -127,6 +127,7 @@ simulation_models_evaluation <- function(simulation_df) {
   list(pooled = pooled_model, stratified = stratified_model)
 } 
 
+# write to simulation folder
 sim_data <- race_efficacy_simulation(n_pool = 500, seed = 1555)
 write.csv(sim_data, "~/simulation/simulation_data.csv", row.names = FALSE)
 
