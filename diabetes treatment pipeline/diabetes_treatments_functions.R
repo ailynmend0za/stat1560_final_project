@@ -9,6 +9,7 @@
 #' (metformin, glimepiride, & glipizide), maximum glucose serum status, and
 #' A1C status.
 
+# loading libraries
 library(readr)
 library(tidyverse)
 library(dplyr)
@@ -69,3 +70,68 @@ clean_diabetic_df %>%
                  glipizide_treated = "Status of Glipizide",
                  max_glu_serum_cateogries = "Status of Maximum Glucose Serum",
                  A1C_categories = "Status of A1C Levels"))
+
+#' @description - the second portion of this .R script contains functions to 
+#' develop and evaluate a simulation. this simulation aims to show treatment 
+#' efficacy varying by race by pooling. this can be masked when analyzing at 
+#' the population-level only, hence, the usage of pooling.
+#' more specifically, the simulation will verify variation of treatment 
+#' efficacy across racial groups by comparing stratified and pooled populations.  
+#'
+#' @param - a simulation data frame based off race, drug status, and efficacy 
+#' (maximum glucose serum status and A1C levels) from the diabetic_data.csv.
+#' 
+#' @return - 1. dataframe containing (simulated) race, binary drug treatments,
+#' random probability successes per racial group, and binary outcome indicators
+#' of drug efficacy (maximum glucose serum status and A1C levels)
+#' 2. a list (and csv) of pooled and stratified groups.
+
+# simulation functions
+# n_pool = n per group
+race_efficacy_simulation <- function(n_pool = 500, seed = 1555) {
+  set.seed(seed)
+  
+  # data frame
+  simulation_df <- data.frame(
+    race = rep(c("Caucasian", "AfricanAmerican",
+                 "Hispanic", "Asian", "Other"),
+               each = n_pool),
+    diabetes_treatment = rbinom(n_pool * 5, size = 1, prob = 0.5))
+  
+  # defining variation of drug efficacy for all 5 racial groups in the data frame
+  # establishing random probability successes for each race
+  simulation_df <- simulation_df %>%
+    mutate(prob_success = case_when(
+      race == "Caucasian" ~ if_else(diabetes_treatment == 1, 0.75, 0.20),
+      race == "AfricanAmerican" ~ if_else(diabetes_treatment == 1, 0.55, 0.20),
+      race == "Hispanic" ~ if_else(diabetes_treatment == 1, 0.60, 0.20),
+      race == "Asian" ~ if_else(diabetes_treatment == 1, 0.30, 0.20),
+      race == "Other" ~ if_else(diabetes_treatment == 1, 0.30, 0.20)),
+      max_glu_serum_controlled = rbinom(n(), size = 1, prob = prob_success),
+      A1C_controlled = rbinom(n(), size = 1, prob = prob_success)
+    )
+  
+  return(simulation_df)
+}
+
+# evaluation of simulation
+# glm = generalized linear model 
+simulation_models_evaluation <- function(simulation_df) {
+  pooled_model <- glm(A1C_controlled ~ diabetes_treatment, 
+                      data = simulation_df, 
+                      family = binomial)
+  stratified_model <- glm(A1C_controlled ~ diabetes_treatment * race, 
+                          data = simulation_df, 
+                          family = binomial)
+  
+  list(pooled = pooled_model, stratified = stratified_model)
+} 
+
+sim_data <- race_efficacy_simulation(n_pool = 500, seed = 1555)
+write.csv(sim_data, "~/simulation/simulation_data.csv", row.names = FALSE)
+
+sim_models <- simulation_models_evaluation(sim_data)
+write.csv(summary(sim_models$pooled)$coefficients,
+          "~/simulation/pooled_summary.csv")
+write.csv(summary(sim_models$stratified)$coefficients,
+          "~/simulation/stratified_summary.csv")
