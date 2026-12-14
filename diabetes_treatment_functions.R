@@ -61,16 +61,16 @@ clean_diabetic_df <- diabetic_df %>%
 
 # write table summary as a csv file
 clean_diabetic_df %>%
-  tbl_summary(by = race, 
-              include(metformin_treated, glimepiride_treated,
-                      glipizide_treated, max_glu_serum_cateogries,
-                      A1C_categories),
-              label = list(metformin_treated = "Status of Metformin",
-                           glimepiride_treated = "Status of Glimepiride",
-                           glipizide_treated = "Status of Glipizide",
-              max_glu_serum_cateogries = "Status of Maximum Glucose Serum",
-              A1C_categories = "Status of A1C Levels")) %>%
-              add_p() %>%
+  tbl_summary(
+    by = race, 
+    include = c(metformin_treated, glimepiride_treated,
+    glipizide_treated, max_glu_serum_cateogries,A1C_categories),
+    label = list(metformin_treated = "Status of Metformin",
+                 glimepiride_treated = "Status of Glimepiride",
+                 glipizide_treated = "Status of Glipizide",
+                 max_glu_serum_cateogries = "Status of Maximum Glucose Serum",
+                 A1C_categories = "Status of A1C Levels")) %>%
+    add_p() %>%
   write.csv("results/diabetes_table_summary_race.csv", row.names = FALSE)
 
 #' @description - the second portion of this .R script contains functions to 
@@ -135,4 +135,3 @@ simulation_models_evaluation <- function(simulation_df) {
 # write to a folder
   write.csv(pooled, "simulation/pooled_summary.csv", row.names = FALSE)
   write.csv(stratified, "simulation/stratified_summary.csv", row.names = FALSE)
-
