@@ -1,0 +1,15 @@
+"test","statistic","p.value","method"
+"Chi-Square: Race vs Max Glucose Serum",342.277777777778,8.15086897429972e-73,"Chi-squared test for given probabilities"
+"Chi-Square: Race vs A1C",342.277777777778,8.15086897429972e-73,"Chi-squared test for given probabilities"
+"Fisher's: Metformin vs Max Glucose Serum",NA,0.00199900049975012,"Fisher's Exact Test for Count Data with simulated p-value
+	 (based on 2000 replicates)"
+"Fisher's: Metformin vs A1C",NA,0.0719640179910045,"Fisher's Exact Test for Count Data with simulated p-value
+	 (based on 2000 replicates)"
+"Fisher's: Glimepiride vs Max Glucose Serum",NA,0.540229885057471,"Fisher's Exact Test for Count Data with simulated p-value
+	 (based on 2000 replicates)"
+"Fisher's: Glimepiride vs A1C",NA,0.63368315842079,"Fisher's Exact Test for Count Data with simulated p-value
+	 (based on 2000 replicates)"
+"Fisher's: Glipizide vs Max Glucose Serum",NA,0.760119940029985,"Fisher's Exact Test for Count Data with simulated p-value
+	 (based on 2000 replicates)"
+"Fisher's: Glipizide vs A1C",NA,0.336831584207896,"Fisher's Exact Test for Count Data with simulated p-value
+	 (based on 2000 replicates)"

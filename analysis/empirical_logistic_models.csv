@@ -1,0 +1,61 @@
+"model","term","estimate","std.error","statistic","p.value"
+"Metformin - Glucose Serum","(Intercept)",2.90070146547606e-12,125908.847417274,-0.000210994454071176,0.999831650783931
+"Metformin - Glucose Serum","metformin_treatedUntreated",1,137121.99039586,-1.68714916656302e-32,1
+"Metformin - Glucose Serum","raceAsian",1,145145.306311002,2.75735943783442e-33,1
+"Metformin - Glucose Serum","raceCaucasian",1,144658.252348385,-1.482789226427e-32,1
+"Metformin - Glucose Serum","raceHispanic",1,178061.999640273,-1.09727954719971e-32,1
+"Metformin - Glucose Serum","raceOther",1,281540.741793674,-6.81714285679269e-33,1
+"Metformin - Glucose Serum","metformin_treatedUntreated:raceAsian",NA,NA,NA,NA
+"Metformin - Glucose Serum","metformin_treatedUntreated:raceCaucasian",0.999999999999967,157158.985740059,-2.08432016762436e-19,1
+"Metformin - Glucose Serum","metformin_treatedUntreated:raceHispanic",1,197187.613379207,1.15520499041955e-32,1
+"Metformin - Glucose Serum","metformin_treatedUntreated:raceOther",1,306176.540186237,7.34394477025929e-33,1
+"Metformin - A1C","(Intercept)",2.90070146547606e-12,125908.847417274,-0.000210994454071176,0.999831650783931
+"Metformin - A1C","metformin_treatedUntreated",1,137121.99039586,-1.68714916656302e-32,1
+"Metformin - A1C","raceAsian",1,145145.306311002,2.75735943783442e-33,1
+"Metformin - A1C","raceCaucasian",1,144658.252348385,-1.482789226427e-32,1
+"Metformin - A1C","raceHispanic",1,178061.999640273,-1.09727954719971e-32,1
+"Metformin - A1C","raceOther",1,281540.741793674,-6.81714285679269e-33,1
+"Metformin - A1C","metformin_treatedUntreated:raceAsian",NA,NA,NA,NA
+"Metformin - A1C","metformin_treatedUntreated:raceCaucasian",0.999999999999967,157158.985740059,-2.08432016762436e-19,1
+"Metformin - A1C","metformin_treatedUntreated:raceHispanic",1,197187.613379207,1.15520499041955e-32,1
+"Metformin - A1C","metformin_treatedUntreated:raceOther",1,306176.540186237,7.34394477025929e-33,1
+"Glimepiride - Glucose Serum","(Intercept)",2.90070146547537e-12,251817.694834562,-0.000105497227035583,0.999915825391497
+"Glimepiride - Glucose Serum","glimepiride_treatedUntreated",1,256905.434957381,7.27826282352587e-33,1
+"Glimepiride - Glucose Serum","raceAsian",1,143895.82561975,-1.75904421034651e-32,1
+"Glimepiride - Glucose Serum","raceCaucasian",1,325095.246124867,1.39892273279069e-32,1
+"Glimepiride - Glucose Serum","raceHispanic",1,356123.999280567,-2.09783407360812e-33,1
+"Glimepiride - Glucose Serum","raceOther",1,111103.405365182,-2.51840893218207e-32,1
+"Glimepiride - Glucose Serum","glimepiride_treatedUntreated:raceAsian",NA,NA,NA,NA
+"Glimepiride - Glucose Serum","glimepiride_treatedUntreated:raceCaucasian",0.999999999999967,330145.06320971,-9.95262274557924e-20,1
+"Glimepiride - Glucose Serum","glimepiride_treatedUntreated:raceHispanic",1,364603.142120581,-5.19429286627898e-33,1
+"Glimepiride - Glucose Serum","glimepiride_treatedUntreated:raceOther",NA,NA,NA,NA
+"Glimepiride - A1C","(Intercept)",2.90070146547537e-12,251817.694834562,-0.000105497227035583,0.999915825391497
+"Glimepiride - A1C","glimepiride_treatedUntreated",1,256905.434957381,7.27826282352587e-33,1
+"Glimepiride - A1C","raceAsian",1,143895.82561975,-1.75904421034651e-32,1
+"Glimepiride - A1C","raceCaucasian",1,325095.246124867,1.39892273279069e-32,1
+"Glimepiride - A1C","raceHispanic",1,356123.999280567,-2.09783407360812e-33,1
+"Glimepiride - A1C","raceOther",1,111103.405365182,-2.51840893218207e-32,1
+"Glimepiride - A1C","glimepiride_treatedUntreated:raceAsian",NA,NA,NA,NA
+"Glimepiride - A1C","glimepiride_treatedUntreated:raceCaucasian",0.999999999999967,330145.06320971,-9.95262274557924e-20,1
+"Glimepiride - A1C","glimepiride_treatedUntreated:raceHispanic",1,364603.142120581,-5.19429286627898e-33,1
+"Glimepiride - A1C","glimepiride_treatedUntreated:raceOther",NA,NA,NA,NA
+"Glipizide - Glucose Serum","(Intercept)",2.90070146547761e-12,145387.013899391,-0.000182726557283321,0.999854205301906
+"Glipizide - Glucose Serum","glipizide_treatedUntreated",1,154776.295510626,-4.41748185700795e-32,1
+"Glipizide - Glucose Serum","raceAsian",1,384657.882636076,-1.8777494068747e-32,1
+"Glipizide - Glucose Serum","raceCaucasian",1,159263.494162027,-3.63268861889835e-32,1
+"Glipizide - Glucose Serum","raceHispanic",1,251817.694834469,-2.41628157607355e-32,1
+"Glipizide - Glucose Serum","raceOther",1,251817.694834468,-2.21886945967688e-32,1
+"Glipizide - Glucose Serum","glipizide_treatedUntreated:raceAsian",1,414629.217887577,2.24657698514321e-32,1
+"Glipizide - Glucose Serum","glipizide_treatedUntreated:raceCaucasian",1.00000000000004,170394.683696365,2.2182838763864e-19,1
+"Glipizide - Glucose Serum","glipizide_treatedUntreated:raceHispanic",1,264299.112339678,2.77563819546578e-32,1
+"Glipizide - Glucose Serum","glipizide_treatedUntreated:raceOther",1,280914.398989275,2.42719606237082e-32,1
+"Glipizide - A1C","(Intercept)",2.90070146547761e-12,145387.013899391,-0.000182726557283321,0.999854205301906
+"Glipizide - A1C","glipizide_treatedUntreated",1,154776.295510626,-4.41748185700795e-32,1
+"Glipizide - A1C","raceAsian",1,384657.882636076,-1.8777494068747e-32,1
+"Glipizide - A1C","raceCaucasian",1,159263.494162027,-3.63268861889835e-32,1
+"Glipizide - A1C","raceHispanic",1,251817.694834469,-2.41628157607355e-32,1
+"Glipizide - A1C","raceOther",1,251817.694834468,-2.21886945967688e-32,1
+"Glipizide - A1C","glipizide_treatedUntreated:raceAsian",1,414629.217887577,2.24657698514321e-32,1
+"Glipizide - A1C","glipizide_treatedUntreated:raceCaucasian",1.00000000000004,170394.683696365,2.2182838763864e-19,1
+"Glipizide - A1C","glipizide_treatedUntreated:raceHispanic",1,264299.112339678,2.77563819546578e-32,1
+"Glipizide - A1C","glipizide_treatedUntreated:raceOther",1,280914.398989275,2.42719606237082e-32,1
