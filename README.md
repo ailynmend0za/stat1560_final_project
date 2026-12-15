@@ -30,9 +30,9 @@ from diabetes_treatments_functions.R –> diabetes_treatments_analysis.R and dia
 # Results & Interpretation
 Fisher’s: Metformin was found to have a statistically significant (p-value < 0.05) association with normal maximum glucose serum and A1C levels (after treatment); however, glimepiride and glipizide showed no statistically significant association.
 Chi-squared: There is a statistically significant association (p-value < 0.05) between race and normal maximum glucose serum and A1C levels (after treatment).
-Limitations of both statistical analyses include:
-Sample imbalances (e.g., uneven distribution of racial groups).
-Limited reference data (as I simply extracted the original .csv file from Canvas).
+  Limitations of both statistical analyses include:
+  - Sample imbalances (e.g., uneven distribution of racial groups).
+  - Limited reference data (as I simply extracted the original .csv file from Canvas).
 Simulations of data are practical for analysis and reproducibility of data.
 
 # Future Directions
