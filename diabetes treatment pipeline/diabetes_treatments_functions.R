@@ -2,7 +2,7 @@
 #' clean, isolate, and gather key variables of interests (e.g., race, drugs, 
 #' maximum glucose serum, and A1C levels) from the diabetes_data.csv file.
 #' 
-#' @param - data frame containing patient records from diabetic_data.csv. 
+#' @param - a data frame containing patient records from diabetic_data.csv. 
 #' the data frame must include race, drug (metformin, glimepiride, 
 #" & glipizide) treatment status, maximum glucose serum status, and A1C status.
 #' 
