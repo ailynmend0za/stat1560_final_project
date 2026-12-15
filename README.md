@@ -1,5 +1,3 @@
-# stat1560_final_project
-
 # Project Title
 Assessment of Diabetes Treatment Efficacy Across Race in Type 2 Diabetes Patients
 
