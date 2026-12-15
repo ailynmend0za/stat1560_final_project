@@ -1,10 +1,11 @@
 # STAT1560: Using R for Data Analysis
+ # Ailyn Mendoza
+ # 15 December 2026
 
-# Project Title
-Assessment of Diabetes Treatment Efficacy Across Race in Type 2 Diabetes Patients
+# Assessment of Diabetes Treatment Efficacy Across Race in Type 2 Diabetes Patients
 
 # Project Description
-This project aims to assess the efficacy of diabetes treatments in patients with type 2 diabetes. 
+This project aims to assess the efficacy of diabetes treatments in patients with type 2 diabetes.
 
 # Motivation & Research Question 
 Diabetes mellitus (more commonly known as diabetes) is a chronic human disease that causes dysregulated glucose (blood sugar) levels and can lead to a variety of symptoms (e.g., unintended weight changes, visual disturbances, increased hunger, and increased fatigue). Diabetes is very prevalent, as around 589 million adults are diagnosed with diabetes worldwide, with an estimate that the total number of diabetes diagnoses will increase to around 853 million by 2050.[^1]
@@ -27,27 +28,29 @@ from diabetes_treatments_functions.R –> diabetes_treatments_analysis.R and dia
 
 # Libraries
 The follow R libraries used for each .R script of the pipeline:
-- diabetes_treatments_functions.R: readr, tidyverse, dplyr, gtsummary, gt
-- diabetes_treatments_testing.R: readr, dplyr, testthat
-- diabetes_treatments_analysis.R: readr, tidyverse, dplyr, ggplot2, broom
+- diabetes_treatments_functions.R: readr, tidyverse, dplyr, gtsummary, gt.
+- diabetes_treatments_testing.R: readr, dplyr, testthat.
+- diabetes_treatments_analysis.R: readr, tidyverse, dplyr, ggplot2, broom.
 
 # Reproducibility (Simulation)
 Variation treatment efficacy (across racial groups) can be masked or lost when analyzed solely at the population level. Therefore, it is important to use simulations to better establish and interpret findings. 
 
 Components of this simulation include:
-- Usage o n_pool = sample size per racial group
-- Usage of random seed for reproducibility and sensitivity testing 
-- Usage of rbinom() to generate/simulate binary outcomes (0; 1) from a binomial distribution
-- Usage of race- and treatment-dependent success probabilities to introduce heterogeneity and random sampling
-- Usage of prob = prob_success for maximum glucose serum and A1C levels to properly evaluate drug efficacy (i.e., normal (controlled) levels, where controlled = 1)
+- Usage of n_pool = sample size per racial group.
+- Usage of random seed for reproducibility and sensitivity testing.
+- Usage of rbinom() to generate/simulate binary outcomes (0; 1) from a binomial distribution.
+- Usage of race- and treatment-dependent success probabilities to introduce heterogeneity and random sampling.
+- Usage of prob = prob_success for maximum glucose serum and A1C levels to properly evaluate drug efficacy (i.e., normal (controlled) levels, where controlled = 1.
 
 # Tests and Checks
 
 
 # Results & Interpretation
 Fisher’s Exact Test: Metformin was found to have a statistically significant (p-value < 0.05) association with normal maximum glucose serum and A1C levels (after treatment); however, glimepiride and glipizide showed no statistically significant association.
-Chi-Squared: There is a statistically significant association (p-value < 0.05) between race and normal maximum glucose serum and A1C levels (after treatment).
-  Limitations of both statistical analyses include:
+
+Chi-Squared: There is a statistically significant association (p-value < 0.05) between race and normal maximum glucose serum and A1C levels (after treatment). 
+
+Some limitations of statistical analyses include (but are not limited to):
   - Sample imbalances (e.g., uneven distribution of racial groups).
   - Limited reference data (the original .csv file was extracted from Canvas without any background on the purpose of the study).
 
