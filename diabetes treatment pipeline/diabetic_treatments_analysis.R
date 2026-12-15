@@ -1,24 +1,29 @@
 #' @description - this .R script will statistical tests and regression models 
-#' from the cleaned diabetes data frame (found in diabetes_treatments_functions). 
-#' this .R script also includes visual graphs from raw data and simulated data.
+#' from the cleaned diabetes data frame 
+#' (found in diabetes_treatments_functions). 
+#' this .R script also includes visual graphs from raw (empirical) data 
+#' and simulation data.
 #' 
-#' @param - the cleaned diabetes data frame (found in diabetes_treatments_functions
-#' and a simulation data frame based from the cleaned diabetes dataframe.
+#' @param - a simulation data frame based off race, drug status, and efficacy 
+#' (maximum glucose serum status and A1C levels) from the diabetic_data.csv.
 #'
-#' @return - statistical test outputs and regression models (CSV format) and 
-#' graphs (png).
+#' @return - .pngs of graphs of raw (empirical) data and simulation data; 
+#' .csvs of statistical test outputs for raw (empirical) data 
+#' and simulation data.
 
 # load libraries
-library(readr)     
-library(dplyr)      
-library(ggplot2) 
-library(broom)      
-library(gtsummary)
+library(readr)
+library(dplyr)
+library(ggplot2)
+library(purrr)
+library(broom)
 
 # load source
 source("diabetes_treatments_functions.R")
 
 # load clean df
+diabetic_df <- read_csv("diabetic_data.csv")
+
 clean_diabetic_df <- diabetic_df %>% 
   select(race, metformin, glimepiride, glipizide, 
          max_glu_serum, A1Cresult) %>% 
@@ -50,202 +55,208 @@ clean_diabetic_df <- diabetic_df %>%
     A1C_controlled = if_else(A1Cresult == "Normal", 1, 0)
   )
 
-# chi-square analysis for each drug in terms of efficacy (raw data)
-# efficacy = determined by max_glu_serum_controlled and 
-# A1C_controlled
+# plotting empirical glu data w/ ggplot
+empirical_glu_plot <- ggplot(clean_diabetic_df, 
+                             aes(x = race, 
+                            fill = max_glu_serum_cateogries)) +
+  geom_bar(position = "fill") +
+  labs(
+    title = "Empirical Maximum Glucose Serum Level Distribution 
+    by Patient Racial Group",
+    x = "Patient Racial Group",
+    y = "Proportion of Patients",
+    fill = "Maximum Glucose Serum Status"
+  ) +
+  theme_minimal()
+
+ggsave("analysis/empirical_glu_by_race.png", 
+       empirical_glu_plot, width = 8, height = 5)
+
+# plotting empirical A1C data w/ ggplot
+empirical_a1c_plot <- ggplot(clean_diabetic_df, 
+                             aes(x = race, 
+                                 fill = A1C_categories)) +
+  geom_bar(position = "fill") +
+  labs(title = "Empirical Maximum Glucose Serum Level Distribution 
+    by Patient Racial Group",
+    x = "Patient Racial Group",
+    y = "Proportion of Patients",
+    fill = "Maximum Glucose Serum Status"
+  ) +
+  theme_minimal()
+
+ggsave("analysis/empirical_glu_by_race.png", 
+       empirical_glu_plot, width = 8, height = 5)
+
+# chi-square analysis of empirical glu and A1C data
 glu_serum_chi_sq <- chisq.test(table(clean_diabetic_df$race, 
                                      clean_diabetic_df$
                                        max_glu_serum_controlled))
 
 A1C_chi_sq <- chisq.test(table(clean_diabetic_df$race, 
                                clean_diabetic_df$A1C_controlled))
-
-# fisher's exact test for each drug relative to max_glu_serum_cateogries
-# and A1C_categories (raw data)
+  
+# fisher's exact test for each drug (empirical glu and A1C)
 glu_serum_met_fisher <- fisher.test(table(clean_diabetic_df$metformin_treated,
-                                          clean_diabetic_df$max_glu_serum_cateogries),
-                                    simulate.p.value = TRUE)
+                                  clean_diabetic_df$max_glu_serum_cateogries),
+                                  simulate.p.value = TRUE)
 
 A1C_met_fisher <- fisher.test(table(clean_diabetic_df$metformin_treated,
-                                    clean_diabetic_df$A1C_categories),
+                              clean_diabetic_df$A1C_categories),
                               simulate.p.value = TRUE)
 
 glu_serum_gli_fisher <- fisher.test(table(clean_diabetic_df$glimepiride_treated,
-                                          clean_diabetic_df$max_glu_serum_cateogries),
+                                    clean_diabetic_df$max_glu_serum_cateogries),
                                     simulate.p.value = TRUE)
 
 A1C_gli_fisher <- fisher.test(table(clean_diabetic_df$glimepiride_treated,
-                                    clean_diabetic_df$A1C_categories),
+                              clean_diabetic_df$A1C_categories),
                               simulate.p.value = TRUE)
 
 glu_serum_glip_fisher <- fisher.test(table(clean_diabetic_df$glipizide_treated,
-                                           clean_diabetic_df$max_glu_serum_cateogries),
+                                    clean_diabetic_df$max_glu_serum_cateogries),
                                      simulate.p.value = TRUE)
 
-A1C_glip_fisher <- fisher.test(table(clean_diabetic_df$glipizide_treated,
-                                     clean_diabetic_df$A1C_categories),
-                               simulate.p.value = TRUE)
+# tidying data
 
-# logistic regression for each drug (raw data)
-serum_logistic_met_reg <- glm(max_glu_serum_controlled ~ 
-                                metformin_treated * race, 
-                              data = clean_diabetic_df, 
-                              family = binomial)
-
-A1C_logistic_met_reg <- glm(A1C_controlled ~ metformin_treated * race, 
-                            data = clean_diabetic_df, 
-                            family = binomial)
-
-serum_logistic_gli_reg <- glm(max_glu_serum_controlled ~ 
-                                glimepiride_treated * race, 
-                              data = clean_diabetic_df, 
-                              family = binomial)
-
-A1C_logistic_gli_reg <- glm(A1C_controlled ~ glimepiride_treated * race, 
-                            data = clean_diabetic_df, 
-                            family = binomial)
-
-serum_logistic_glip_reg <- glm(max_glu_serum_controlled ~ 
-                                 glipizide_treated * race, 
-                               data = clean_diabetic_df, 
-                               family = binomial)
-
-A1C_logistic_glip_reg <- glm(A1C_controlled ~ glipizide_treated * race, 
-                             data = clean_diabetic_df, 
-                             family = binomial)
-
-# exporting chi-square and fisher's exact tests to CSV
-empirical_hypothesis_tests <- bind_rows(
-  tidy(glu_serum_chi_sq) %>% mutate(test = "Chi-Square: Race vs Max Glucose Serum"),
-  tidy(A1C_chi_sq) %>% mutate(test = "Chi-Square: Race vs A1C"),
-  tidy(glu_serum_met_fisher) %>% mutate(test = "Fisher's: Metformin vs Max Glucose Serum"),
-  tidy(A1C_met_fisher) %>% mutate(test = "Fisher's: Metformin vs A1C"),
-  tidy(glu_serum_gli_fisher) %>% mutate(test = "Fisher's: Glimepiride vs Max Glucose Serum"),
-  tidy(A1C_gli_fisher) %>% mutate(test = "Fisher's: Glimepiride vs A1C"),
-  tidy(glu_serum_glip_fisher) %>% mutate(test = "Fisher's: Glipizide vs Max Glucose Serum"),
-  tidy(A1C_glip_fisher) %>% mutate(test = "Fisher's: Glipizide vs A1C")
+empirical_hypothesis_tests <- 
+  bind_rows(tidy(glu_serum_chi_sq) %>% 
+            mutate(test = "Chi-Square: Race vs Max Glucose Serum"),
+            tidy(A1C_chi_sq) %>% 
+              mutate(test = "Chi-Square: Race vs A1C"),
+tidy(glu_serum_met_fisher) %>% mutate(test = "Fisher's: 
+                                      Metformin vs Max Glucose Serum"),
+tidy(A1C_met_fisher) %>% mutate(test = "Fisher's: Metformin vs A1C"),
+tidy(glu_serum_gli_fisher) %>% mutate(test = "Fisher's: 
+                                      Glimepiride vs Max Glucose Serum"),
+tidy(A1C_gli_fisher) %>% mutate(test = "Fisher's: Glimepiride vs A1C"),
+tidy(glu_serum_glip_fisher) %>% mutate(test = "Fisher's: 
+                                       Glipizide vs Max Glucose Serum"),
+tidy(A1C_glip_fisher) %>% mutate(test = "Fisher's: 
+                                 Glipizide vs A1C")
 ) %>%
   select(test, statistic, p.value, method)
 
+# writing chi-square and fisher's exact tests as .csv
 write.csv(empirical_hypothesis_tests, 
           "analysis/empirical_hypothesis_tests.csv", 
           row.names = FALSE)
 
-# export all 6 logistic regression models to CSV (as odds ratios with 95% CIs)
-empirical_logistic_models <- bind_rows(
-  tidy(serum_logistic_met_reg, exponentiate = TRUE, conf.int = FALSE) %>% mutate(model = "Metformin - Glucose Serum"),
-  tidy(A1C_logistic_met_reg, exponentiate = TRUE, conf.int = FALSE) %>% mutate(model = "Metformin - A1C"),
-  tidy(serum_logistic_gli_reg, exponentiate = TRUE, conf.int = FALSE) %>% mutate(model = "Glimepiride - Glucose Serum"),
-  tidy(A1C_logistic_gli_reg, exponentiate = TRUE, conf.int = FALSE) %>% mutate(model = "Glimepiride - A1C"),
-  tidy(serum_logistic_glip_reg, exponentiate = TRUE, conf.int = FALSE) %>% mutate(model = "Glipizide - Glucose Serum"),
-  tidy(A1C_logistic_glip_reg, exponentiate = TRUE, conf.int = FALSE) %>% mutate(model = "Glipizide - A1C")
-) %>%
-  select(model, term, estimate, std.error, statistic, p.value)
-
-write.csv(empirical_logistic_models, 
-          "analysis/empirical_logistic_models.csv", 
-          row.names = FALSE)
-
-# ggplot of maximum glucose serum (raw data)
-empirical_max_glu_serum_plot <- ggplot(clean_diabetic_df, aes(x = race, fill = max_glu_serum_cateogries)) +
-  geom_bar(position = "fill") +
-  labs(title = "Empirical Maximum Glucose Serum Level Distribution by Racial Group",
-       x = "Racial Group",
-       y = "Proportion of Patients",
-       fill = "Maximum Glucose Serum Status") +
-  theme_minimal()
-
-# save
-ggsave("analysis/empirical_max_glu_serum_.png", empirical_max_glu_serum_plot, width = 8, height = 5)
-
-# ggplot of A1C (raw data)
-empirical_a1c_plot <- ggplot(clean_diabetic_df, aes(x = race, fill = A1C_categories)) +
-  geom_bar(position = "fill") +
-  labs(title = "Empirical A1C Level Distribution by Racial Group",
-       x = "Racial Group",
-       y = "Proportion of Patients",
-       fill = "A1C Levels Status") +
-  theme_minimal()
-
-# save
-ggsave("analysis/empirical_a1c_by_race.png", empirical_a1c_plot, width = 8, height = 5)
-
-
-# control graphs only
-# empirical maximum glucose serum control rate (by race)
-empirical_glu_summary <- clean_diabetic_df %>%
-  group_by(race) %>%
-  summarise(prop_controlled = mean(max_glu_serum_controlled), .groups = "drop")
-
-empirical_max_glu_serum_plot <- ggplot(empirical_glu_summary, 
-                                       aes(x = race, y = prop_controlled)) +
-  geom_col(fill = "skyblue") +
-  ylim(0, 1) +
-  labs(title = "Empirical Maximum Glucose Serum Control Rate by Racial Group",
-       x = "Racial Group",
-       y = "Proportion Controlled (Normal Glucose Serum)") +
-  theme_minimal()
-
-print(empirical_max_glu_serum_plot)
-
-# save
-ggsave("analysis/empirical_max_glu_serum.png", empirical_max_glu_serum_plot, width = 8, height = 5)
-
-# empirical A1C control rate by race
-empirical_a1c_summary <- clean_diabetic_df %>%
-  group_by(race) %>%
-  summarise(prop_controlled = mean(A1C_controlled), .groups = "drop")
-
-empirical_a1c_plot <- ggplot(empirical_a1c_summary, 
-                             aes(x = race, y = prop_controlled)) +
-  geom_col(fill = "grey") +
-  ylim(0, 1) +
-  labs(title = "Empirical A1C Control Rate by Racial Group",
-       x = "Racial Group",
-       y = "Proportion Controlled (Normal A1C)") +
-  theme_minimal()
-
-ggsave("analysis/empirical_a1c_by_race.png", empirical_a1c_plot, width = 8, height = 5)
-
-# simulation graphs
-# plot of simulated treatment efficacy across racial groups 
-# (comparing treated vs untreated)
-# for maximum glucose serum
-glu_sim_summary_plot <- sim_data %>%
+# plotting simulation data (glu controlled) w/ ggplot
+glu_sim_summary_plot <- simulation_df %>%
   group_by(race, diabetes_treatment) %>%
-  summarise(prop_controlled = mean(max_glu_serum_controlled), .groups = "drop") %>%
-  mutate(treatment_status = if_else(diabetes_treatment == 1, "Treated", "Untreated"))
+  summarise(prop_controlled = mean(max_glu_controlled), 
+            .groups = "drop") %>%
+  mutate(treatment_status = if_else(diabetes_treatment == 1, 
+                                    "Treated", "Untreated"))
 
 glu_simulation_efficacy_plot <- ggplot(glu_sim_summary_plot, 
-                                       aes(x = race, y = prop_controlled, fill = treatment_status)) +
+                                   aes(x = race, 
+                                       y = prop_controlled, 
+                                       fill = treatment_status)) +
   geom_col(position = "dodge") +
-  labs(title = "Simulated Maximum Glucose Serum Control Rate by Racial Group and Treatment Status",
-       x = "Racial Group",
-       y = "Proportion Controlled (Normal Maximum Glucose Serum)",
-       fill = "Treatment Status") +
-  theme_minimal()
-
-# save the ggplot object (not the data frame!)
-ggsave("analysis/glu_simulation_efficacy_plot.png", 
-       glu_simulation_efficacy_plot, width = 8, height = 5)
-
-# plot of simulated treatment efficacy across racial groups 
-# (comparing treated vs untreated)
-# for A1C
-sim_summary_plot <- sim_data %>%
-  group_by(race, diabetes_treatment) %>%
-  summarise(prop_controlled = mean(A1C_controlled), .groups = "drop") %>%
-  mutate(treatment_status = if_else(diabetes_treatment == 1, "Treated", "Untreated"))
-
-A1C_simulation_efficacy_plot <- ggplot(sim_summary_plot, 
-                                   aes(x = race, y = prop_controlled, fill = treatment_status)) +
-  geom_col(position = "dodge") +
-  labs(title = "Simulated A1C Control Rate by Racial Group and Treatment Status",
-       x = "Racial Group",
+  labs(title = "Simulated A1C Control Rate by Patient Racial Group 
+       and Treatment Status",
+       x = "Patient Racial Group",
        y = "Proportion Controlled (Normal A1C)",
        fill = "Treatment Status") +
   theme_minimal()
 
-# save
-ggsave("analysis/simulation_efficacy_plot.png", A1C_simulation_efficacy_plot,
+# save as .png
+ggsave("analysis/glu_simulation_efficacy_by_race.png", 
+       glu_simulation_efficacy_plot, width = 8, height = 5)
+
+# plotting simulation data (A1C controlled) w/ ggplot
+A1C_sim_summary_plot <- simulation_df %>%
+  group_by(race, diabetes_treatment) %>%
+  summarise(prop_controlled = mean(A1C_controlled), 
+            .groups = "drop") %>%
+  mutate(treatment_status = if_else(diabetes_treatment == 1, 
+                                    "Treated", "Untreated"))
+
+A1C_simulation_efficacy_plot <- ggplot(A1C_sim_summary_plot, 
+                                   aes(x = race, 
+                                       y = prop_controlled, 
+                                       fill = treatment_status)) +
+  geom_col(position = "dodge") +
+  labs(title = "Simulated A1C Control Rate by Patient Racial Group 
+       and Treatment Status",
+       x = "Patient Racial Group",
+       y = "Proportion Controlled (Normal A1C)",
+       fill = "Treatment Status") +
+  theme_minimal()
+
+# save as .png
+ggsave("analysis/A1C_simulation_efficacy_by_race.png", 
+       A1C_simulation_efficacy_plot, 
        width = 8, height = 5)
+
+# statistical analysis of simulation data
+# chi-square and fisher
+run_contingency_tests <- function(tbl, analysis_level, 
+                                  stratum_label, 
+                                  outcome_label, A = 2000) {
+  chisq_row <- tidy(chisq.test(tbl)) %>%
+    mutate(test_type = "Chi-Square")
+  
+  fisher_row <- tidy(fisher.test(tbl, 
+                                 simulate.p.value = TRUE,
+                                 A = A)) %>%
+    mutate(test_type = "Fisher Exact")
+  
+  # binding rows
+  bind_rows(chisq_row, fisher_row) %>%
+    mutate(analysis_level = analysis_level,
+      stratum = stratum_label,
+      outcome = outcome_label
+    )
+}
+
+# grouping pooled and stratified test and results
+run_pooled_and_stratified_tests <- function(df, outcome_col,
+                                            outcome_label = outcome_col, 
+                                            A = 2000) {
+  pooled_result <- run_contingency_tests(
+    tbl = table(df$race, df[[outcome_col]]),
+    analysis_level = "Pooled",
+    stratum_label = "All (Pooled)",
+    outcome_label = outcome_label,
+    A = A
+  )
+  
+  stratified_result <- df %>%
+    group_by(diabetes_treatment) %>%
+    group_modify(~ {
+      run_contingency_tests(
+        tbl = table(.x$race, .x[[outcome_col]]),
+        analysis_level = "Stratified",
+        stratum_label = as.character(.y$diabetes_treatment),
+        outcome_label = outcome_label,
+        A = A
+      )
+    }) %>%
+    ungroup()
+  
+  # binding rows
+  bind_rows(pooled_result, stratified_result) %>%
+    select(outcome, analysis_level, stratum, test_type,
+           statistic, parameter, p.value, method)
+}
+
+# binding rows for pooled and stratified tests
+simulation_data <- race_efficacy_simulation(n_pool = 500, seed = 1555)
+sim_models <- simulation_models_evaluation(simulation_data)
+
+sim_pooled_and_stratified_tests <- bind_rows(
+  run_pooled_and_stratified_tests(simulation_data, "A1C_controlled",
+                                  A = 2000),
+  run_pooled_and_stratified_tests(simulation_data, "max_glu_serum_controlled", 
+                                  A = 2000)
+)
+
+# writing pooled and stratified analyses as .csv
+write.csv(
+  sim_pooled_and_stratified_tests,
+  file.path("analysis", "sim_pooled_and_stratified_tests.csv"),
+  row.names = FALSE
+)
