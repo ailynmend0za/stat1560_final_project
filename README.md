@@ -1,8 +1,8 @@
 # STAT1560: Using R for Data Analysis
 # Assessment of Diabetes Treatment Efficacy Across Race in Type 2 Diabetes Patients – December 15, 2026
 
-# Project Description
-This project aims to assess the efficacy of diabetes treatments in patients with type 2 diabetes.
+# Project Purpose a& Description
+The purpose of this project is to develop a well-structured data analysis pipeline with R programming to answer a concise and reproducible research question. Additional criteria of this project include control flow, utilizing R libraries and data structures, and developing statistical analysis of provided data. Regarding the specific focus, this project aims to assess the efficacy of diabetes treatments in patients with type 2 diabetes.
 
 # Motivation & Research Question 
 Diabetes mellitus (more commonly known as diabetes) is a chronic human disease that causes dysregulated glucose (blood sugar) levels and can lead to a variety of symptoms (e.g., unintended weight changes, visual disturbances, increased hunger, and increased fatigue). Diabetes is very prevalent, as around 589 million adults are diagnosed with diabetes worldwide, with an estimate that the total number of diabetes diagnoses will increase to around 853 million by 2050.[^1]
