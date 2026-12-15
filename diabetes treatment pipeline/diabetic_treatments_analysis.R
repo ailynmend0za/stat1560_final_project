@@ -17,6 +17,7 @@ library(dplyr)
 library(ggplot2)
 library(purrr)
 library(broom)
+library(tidyverse)
 
 # load source
 source("diabetes_treatments_functions.R")
