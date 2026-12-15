@@ -2,12 +2,13 @@
 #' clean, isolate, and gather key variables of interests (e.g., race, drugs, 
 #' maximum glucose serum, and A1C levels) from the diabetes_data.csv file.
 #' 
-#' @param - a dataframe with raw patient records from diabetic_data.csv.
+#' @param - data frame containing patient records from diabetic_data.csv. 
+#' the data frame must include race, drug (metformin, glimepiride, 
+#" & glipizide) treatment status, maximum glucose serum status, and A1C status.
 #' 
-#' @return - a .png of the table summary from the (cleaned) 
-#' diabetes dataframe including categories of race, drug treatment status 
-#' (metformin, glimepiride, & glipizide), maximum glucose serum status, and
-#' A1C status.
+#' @return - .png of the table summary from the (cleaned) 
+#' diabetes dataframe that includes categories of race, drug treatment status, 
+#' maximum glucose serum status, and A1C status.
 
 # loading libraries
 library(readr)
@@ -116,7 +117,7 @@ race_efficacy_simulation <- function(n_pool = 500, seed = 1555) {
   return(simulation_df)
 }
 
-# pooled and stratified data
+# pooled and stratified data from simulation
 simulation_models_evaluation <- function(
   simulation_df,
   outcome_cols = c("A1C_controlled", "max_glu_serum_controlled")
