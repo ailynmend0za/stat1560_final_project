@@ -1,6 +1,5 @@
 # STAT1560: Using R for Data Analysis
-
-# Assessment of Diabetes Treatment Efficacy Across Race in Type 2 Diabetes Patients –  December 15, 2026
+# Assessment of Diabetes Treatment Efficacy Across Race in Type 2 Diabetes Patients – December 15, 2026
 
 # Project Description
 This project aims to assess the efficacy of diabetes treatments in patients with type 2 diabetes.
