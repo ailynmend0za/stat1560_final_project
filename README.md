@@ -3,7 +3,7 @@
 
 # December 15, 2026
 
-# Project Purpose a& Description
+# Project Purpose & Description
 The purpose of this project is to develop a well-structured data analysis pipeline with R programming to answer a concise and reproducible research question. Additional criteria of this project include control flow, utilizing R libraries and data structures, and developing statistical analysis of provided data. Regarding the specific focus, this project aims to assess the efficacy of diabetes treatments in patients with type 2 diabetes.
 
 # Motivation & Research Question 
