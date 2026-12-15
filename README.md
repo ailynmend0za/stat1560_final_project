@@ -17,7 +17,7 @@ Given this information, the corresponding research question goes as follows:
 NOTE: The variables regarding this research question are primarily categorical. Therefore, to test the efficacy of different treatments relative to race, statistical tests (e.g., Chi-squared analysis and Fisher’s exact test) will be conducted.
 
 # Data & Data Cleaning Process
-The primary data source for this project is the diabetic_data.csv file provided (from the STAT1560 Canvas (Using R for Data Analysis)). Variables of interest from diabetic_data.csv will be extracted into a clean data frame. After data cleaning, a pipeline will be further developed to tidy the data for effective statistical analysis and visualization of patient distribution. (The layout of this pipeline can be found in the Programming Design Section of this README.)
+The primary data source for this project is the diabetic_data.csv file provided (from the STAT1560 Canvas page). Variables of interest from diabetic_data.csv will be extracted into a clean data frame. After data cleaning, a pipeline will be further developed to tidy the data for effective statistical analysis and visualization of patient distribution. (The layout of this pipeline can be found in the Programming Design Section of this README.)
 
 NOTE: It should be clarified that “treatment efficacy” relative to patient demographics and treatment will be represented through maximum glucose serum levels and hemoglobin A1C (HbA1C) levels (which are provided in the diabetic_data.csv file). 
  
@@ -32,7 +32,7 @@ The follow R libraries used for each .R script of the pipeline:
 - diabetes_treatments_analysis.R: readr, tidyverse, dplyr, ggplot2, broom
 
 # Reproducibility (Simulation)
-Variable treatment efficacy (across racial groups) can be masked or lost when analyzed solely at the population level. Therefore, it is important to use simulations to better establish and interpret findings. 
+Variation treatment efficacy (across racial groups) can be masked or lost when analyzed solely at the population level. Therefore, it is important to use simulations to better establish and interpret findings. 
 
 Components of this simulation include:
 - Usage o n_pool = sample size per racial group
