@@ -25,7 +25,7 @@ NOTE: It should be clarified that “treatment efficacy” relative to patient d
 ![image_alt](https://github.com/ailynmend0za/stat1560_final_project/blob/f0e5cb870179decba0353f3e0d06a74d8c0c1b30/programming_design.jpg)
 
 # Libraries
-The follow R libraries used for each .R script of the pipeline:
+Below are the following R libraries used for each .R script of the pipeline:
 - diabetes_treatments_functions.R: readr, tidyverse, dplyr, gtsummary, gt.
 - diabetes_treatments_testing.R: readr, dplyr, testthat.
 - diabetes_treatments_analysis.R: readr, tidyverse, dplyr, ggplot2, broom.
