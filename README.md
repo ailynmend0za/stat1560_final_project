@@ -7,24 +7,32 @@ This project aims to assess the efficacy of diabetes treatments in patients with
 # Motivation & Research Question 
 Diabetes mellitus (more commonly known as diabetes) is a chronic human disease that causes dysregulated glucose (blood sugar) levels and can lead to a variety of symptoms (e.g., unintended weight changes, visual disturbances, increased hunger, and increased fatigue). Diabetes is very prevalent, as around 589 million adults are diagnosed with diabetes worldwide, with an estimate that the total number of diabetes diagnoses will increase to around 853 million by 2050.1 Diabetes is complex because its symptoms vary across patients, which increases the range of known and potential treatments for patients with diabetes. Therefore, it is important to assess the efficacy of different treatments (relative to patient demographics) to better interpret treatment specificity, distribution, and maximize ethicality.
 
+Given this information, the corresponding research goes as follows:
 In patients diagnosed with diabetes, how does the efficacy of different treatments vary across race? 
-NOTE: The relative variables regarding this research question are primarily categorical. Therefore, to test the efficacy of different treatments relative to race, statistical tests such as Chi-square analysis and Fisher’s exact test will be conducted.
 
-# Data
-The primary data source for this project is the diabetic_data.csv file provided in STAT1560 (Using R for Data Analysis) from the STAT1560 Canvas. Variables of interest from diabetic_data.csv will be extracted. A pipeline will be developed to tidy the data for effective visualization, statistical analysis, and interpretation.
-NOTE: It should be stated that “treatment efficacy” relative to patient demographics and treatment will be represented through maximum serum glucose levels and hemoglobin A1C (HbA1C) levels (which are all provided in the diabetic_data.csv file). 
+NOTE: The variables regarding this research question are primarily categorical. Therefore, to test the efficacy of different treatments relative to race, statistical tests, such as Chi-square analysis and Fisher’s exact test, will be conducted.
 
-# Data Cleaning Process
-This process isolated variables of interest and removed any variables not necessary to this project. 
+# Data & Data Cleaning Process
+The primary data source for this project is the diabetic_data.csv file provided (from the STAT1560 Canvas (Using R for Data Analysis)). Variables of interest from diabetic_data.csv will be extracted into a clean data frame. After cleaning, a pipeline will be developed to tidy the data for effective visualization, statistical analysis, and interpretation. (The flow through of this pipeline can be found in the Programming Design Section.)
 
+NOTE: It should be noted that “treatment efficacy” relative to patient demographics and treatment will be represented through maximum glucose serum levels and hemoglobin A1C (HbA1C) levels (which are all provided in the diabetic_data.csv file). 
+ 
 # Programming Design
 diabetes_data.csv -> diabetes_treatments_functions.R 
 from diabetes_treatments_functions.R –> diabetes_treatments_analysis.R and diabetes_treatments_testing.R
 
-# Tests and Checks
-
-
 # Reproducibility 
+Variable treatment efficacy (across racial groups) can be masked or lost when analyzed solely at the population level. Therefore, it is important to use simulations to better establish and interpret findings. 
+
+Components of this simulation include:
+- Usage o n_pool = sample size per racial group
+- Usage of random seed for reproducibility and sensitivity testing 
+- Usage of rbinom() to generate/simulate binary outcomes (0; 1) from a binomial distribution
+- Usage of race- and treatment-dependent success probabilities to introduce heterogeneity and random sampling
+- Usage of prob = prob_success for maximum glucose serum and A1C levels to properly evaluate drug efficacy (i.e., normal (controlled) levels)
+        - controlled = 1 
+
+# Tests and Checks
 
 
 # Results & Interpretation
