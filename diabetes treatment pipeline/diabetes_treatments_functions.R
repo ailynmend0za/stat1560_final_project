@@ -4,7 +4,7 @@
 #' 
 #' @param - a dataframe with raw patient records from diabetic_data.csv.
 #' 
-#' @return - first portion: a csv file of the table summary from the (cleaned) 
+#' @return - a .png of the table summary from the (cleaned) 
 #' diabetes dataframe including categories of race, drug treatment status 
 #' (metformin, glimepiride, & glipizide), maximum glucose serum status, and
 #' A1C status.
@@ -71,6 +71,7 @@ demographic_diabetes_treatment_summary_table <- clean_diabetic_df %>%
                  max_glu_serum_cateogries = "Status of Maximum Glucose Serum",
                  A1C_categories = "Status of A1C Levels"))
 
+# make png
 demographic_diabetes_treatment_summary_table %>%
   as_gt() %>%
   gtsave(file.path("results", "diabetic_summary_by_race.png"))
@@ -85,10 +86,7 @@ demographic_diabetes_treatment_summary_table %>%
 #' @param - a simulation data frame based off race, drug status, and efficacy 
 #' (maximum glucose serum status and A1C levels) from the diabetic_data.csv.
 #' 
-#' @return - 1. dataframe containing (simulated) race, binary drug treatments,
-#' random probability successes per racial group, and binary outcome indicators
-#' of drug efficacy (maximum glucose serum status and A1C levels)
-#' 2. a list (and csv) of pooled and stratified groups.
+#' @return - list of pooled and startified data frames.
 
 # simulation functions
 # n_pool = n per group
