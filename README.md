@@ -30,7 +30,7 @@ The follow R libraries used for each .R script of the pipeline:
 - diabetes_treatments_analysis.R: readr, tidyverse, dplyr, ggplot2, broom.
 
 # Reproducibility (Simulation)
-Variation treatment efficacy (across racial groups) can be masked or lost when analyzed solely at the population level. Therefore, it is important to use simulations to better establish and interpret findings. 
+Variation in treatment efficacy can be masked or lost when analyzed solely at the population level. Therefore, it is important to use simulations to better establish and interpret findings. Therefore, developing and using simulations will test and evaluate how statistical models detect racial group variations and treatment efficacy for different sample sizes. 
 
 Components of this simulation include:
 - Usage of n_pool = sample size per racial group.
@@ -39,7 +39,7 @@ Components of this simulation include:
 - Usage of race- and treatment-dependent success probabilities to introduce heterogeneity and random sampling.
 - Usage of prob = prob_success for maximum glucose serum and A1C levels to properly evaluate drug efficacy (i.e., normal (controlled) levels, where controlled = 1.
 
-# Tests and Checks
+# Tests & Checks
 
 
 # Results & Interpretation
