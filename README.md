@@ -46,6 +46,8 @@ Components of this simulation include:
 For the simulation in diabetes_functions_testing.R, test_that() was used to verify code and simulation reproducibility. 
 
 # Results & Interpretation
+![image_alt](https://github.com/ailynmend0za/stat1560_final_project/blob/7e8dfe74e34147568664874971e9b599512cc25f/empirical_stat_results.jpg)
+
 
 
 
