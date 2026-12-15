@@ -114,19 +114,14 @@ race_efficacy_simulation <- function(n_pool = 500, seed = 1555) {
   return(simulation_df)
 }
 
-# evaluation of simulation
-# glm = generalized linear model 
-simulation_models_evaluation <- function(simulation_df) {
-  pooled_model <- glm(A1C_controlled ~ diabetes_treatment, 
-                      data = simulation_df, 
-                      family = binomial)
-  stratified_model <- glm(A1C_controlled ~ diabetes_treatment * race, 
-                          data = simulation_df, 
-                          family = binomial)
+# make pooled vs stratified data
+pooled_and_stratified_data <- function(
+  df, list(
+    pooled = df,
+    stratified = df
+  )
+}
   
-  list(pooled = pooled_model, stratified = stratified_model)
-} 
-
 # write to simulation folder
 sim_data <- race_efficacy_simulation(n_pool = 500, seed = 1555)
 write.csv(sim_data, "~/simulation/simulation_data.csv", row.names = FALSE)
