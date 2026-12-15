@@ -43,7 +43,12 @@ Components of this simulation include:
 # Tests & Checks
 ![image_alt](https://github.com/ailynmend0za/stat1560_final_project/blob/db55dd227862bdcae0909264719bc92aed3d640e/simulation_test.jpg)
 
+For the simulation in diabetes_functions_testing.R, test_that() was used to verify code and simulation reproducibility. 
+
 # Results & Interpretation
+
+
+
 Fisher’s Exact Test: Metformin was found to have a statistically significant (p-value < 0.05) association with normal maximum glucose serum and A1C levels (after treatment); however, glimepiride and glipizide showed no statistically significant association.
 
 Chi-Squared: There is a statistically significant association (p-value < 0.05) between race and normal maximum glucose serum and A1C levels (after treatment). 
@@ -58,3 +63,6 @@ conducting studies with more distributed groupings of race/categorical outcomes,
 
 # References 
 [^1] International Diabetes Federation. Global. Diabetes Atlas. April 4, 2025. Accessed November 21, 2026. https://diabetesatlas.org/data-by-location/global/
+
+# Additional Sources
+
