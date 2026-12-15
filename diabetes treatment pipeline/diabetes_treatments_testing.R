@@ -1,24 +1,31 @@
 #' @description - this .R script will test the simulation from 
-#' diabetes_treatment_functions.R, which contains functions that develop and 
-#' evaluate a simulation that verify variation of treatment efficacy across 
-#' racial groups by comparing pooled populations.  
+#' diabetes_treatment_functions.R, which contains pooled and 
+#' stratified groups, using test_that. 
+#' the purpose is to verify that the simulation is functional 
+#' before running formal analyses.
 #'
-#' @param - a simulation data frame based off race, drug status, and efficacy 
-#' (maximum glucose serum status and A1C levels) from the diabetic_data.csv.
+#' @param - a data frame of a developed simulation evaluates 
+#' variation of treatment efficacy across racial groups 
+#  with a binomial distribution and random, implemented 
+#' success rates. the simualtion contains categories of:
+#' race, drug status, maximum glucose serum status, and A1C levels
+#' (from the diabetic_data.csv). 
 #' 
-#' @return - testthat pass/fail verification outputs for simulation functions
+#' @return - printed test_that (pass/fail) results.
 
 # load libraries
 library(testthat)
 library(dplyr)
 
+# testing simulation
 test_that("race_efficacy_simulation generates 
           and returns reproducible outputs", {
   if (!exists("race_efficacy_simulation")) {
     source("diabetes_treatments_functions.R")
   }
   
-  # simulations 
+  # simulations; running two simulations to double-check
+  # 150 people per group (for each race)
   simulation_1 <- race_efficacy_simulation(n_pool = 150, seed = 1555)
   simulation_2 <- race_efficacy_simulation(n_pool = 150, seed = 1555)
   
@@ -26,7 +33,7 @@ test_that("race_efficacy_simulation generates
   # 150 people per group
   expect_equal(nrow(simulation_1), 750)
   
-  # also expecting seed consistently for both simulations
+  # expecting seed consistently for both simulations
   expect_identical(simulation_1$max_glu_serum_controlled, 
                    simulation_2$max_glu_serum_controlled)
   expect_identical(simulation_1$A1C_controlled, simulation_2$A1C_controlled)
