@@ -14,6 +14,7 @@
 #' @return - printed test_that (pass/fail) results.
 
 # load libraries
+library(readr)
 library(testthat)
 library(dplyr)
 
