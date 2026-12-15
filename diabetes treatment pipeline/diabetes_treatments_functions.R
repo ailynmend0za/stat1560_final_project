@@ -60,7 +60,7 @@ clean_diabetic_df <- diabetic_df %>%
       A1Cresult == ">8" ~ "Very High"))
 
 # table summary
-clean_diabetic_df %>%
+demographic_diabetes_treatment_summary_table <- clean_diabetic_df %>%
   tbl_summary(
     by = race, 
     include = c(metformin_treated, glimepiride_treated,
@@ -70,6 +70,10 @@ clean_diabetic_df %>%
                  glipizide_treated = "Status of Glipizide",
                  max_glu_serum_cateogries = "Status of Maximum Glucose Serum",
                  A1C_categories = "Status of A1C Levels"))
+
+demographic_diabetes_treatment_summary_table %>%
+  as_gt() %>%
+  gtsave(file.path("results", "diabetic_summary_by_race.png"))
 
 #' @description - the second portion of this .R script contains functions to 
 #' develop and evaluate a simulation. this simulation aims to show treatment 
@@ -114,20 +118,29 @@ race_efficacy_simulation <- function(n_pool = 500, seed = 1555) {
   return(simulation_df)
 }
 
-# make pooled vs stratified data
-pooled_and_stratified_data <- function(
-  df, list(
+# pooled and stratified data
+simulation_models_evaluation <- function(
+  simulation_df,
+  outcome_cols = c("A1C_controlled", "max_glu_serum_controlled")
+) {
+  pooled_tables <- lapply(outcome_cols, function(col) {
+    table(simulation_df$race, simulation_df[[col]])
+  })
+  names(pooled_tables) <- outcome_cols
+
+  stratified_tables <- lapply(outcome_cols, function(col) {
+    simulation_df %>%
+      group_by(diabetes_treatment) %>%
+      group_map(~ table(.x$race, .x[[col]]), .keep = TRUE)
+  })
+  names(stratified_tables) <- outcome_cols
+
+  list(pooled = pooled_tables, stratified = stratified_tables)
+}
+
+pooled_and_stratified_data <- function(df) {
+  list(
     pooled = df,
     stratified = df
   )
 }
-  
-# write to simulation folder
-sim_data <- race_efficacy_simulation(n_pool = 500, seed = 1555)
-write.csv(sim_data, "~/simulation/simulation_data.csv", row.names = FALSE)
-
-sim_models <- simulation_models_evaluation(sim_data)
-write.csv(summary(sim_models$pooled)$coefficients,
-          "~/simulation/pooled_summary.csv")
-write.csv(summary(sim_models$stratified)$coefficients,
-          "~/simulation/stratified_summary.csv")
