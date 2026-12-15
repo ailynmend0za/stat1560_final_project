@@ -1,5 +1,7 @@
 # STAT1560: Using R for Data Analysis
-# Assessment of Treatment Efficacy Across Different Racial Groups of Type 2 Diabetes Patients | December 15, 2026
+# Assessment of Treatment Efficacy Across Different Racial Groups of Type 2 Diabetes Patients 
+
+# December 15, 2026
 
 # Project Purpose a& Description
 The purpose of this project is to develop a well-structured data analysis pipeline with R programming to answer a concise and reproducible research question. Additional criteria of this project include control flow, utilizing R libraries and data structures, and developing statistical analysis of provided data. Regarding the specific focus, this project aims to assess the efficacy of diabetes treatments in patients with type 2 diabetes.
