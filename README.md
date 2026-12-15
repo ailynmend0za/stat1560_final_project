@@ -22,7 +22,7 @@ The primary data source for this project is the diabetic_data.csv file provided 
 NOTE: It should be clarified that “treatment efficacy” relative to patient demographics and treatment will be represented through maximum glucose serum levels and hemoglobin A1C (HbA1C) levels (which are provided in the diabetic_data.csv file). 
  
 # Programming Design
-https://github.com/ailynmend0za/stat1560_final_project/blob/f0e5cb870179decba0353f3e0d06a74d8c0c1b30/programming_design.jpg
+![image_alt](https://github.com/ailynmend0za/stat1560_final_project/blob/f0e5cb870179decba0353f3e0d06a74d8c0c1b30/programming_design.jpg)
 
 # Libraries
 The follow R libraries used for each .R script of the pipeline:
