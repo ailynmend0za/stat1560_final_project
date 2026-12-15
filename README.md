@@ -41,7 +41,7 @@ Components of this simulation include:
 - Usage of prob = prob_success for maximum glucose serum and A1C levels to properly evaluate drug efficacy (i.e., normal (controlled) levels, where controlled = 1.
 
 # Tests & Checks
-
+![image_alt](https://github.com/ailynmend0za/stat1560_final_project/blob/db55dd227862bdcae0909264719bc92aed3d640e/simulation_test.jpg)
 
 # Results & Interpretation
 Fisher’s Exact Test: Metformin was found to have a statistically significant (p-value < 0.05) association with normal maximum glucose serum and A1C levels (after treatment); however, glimepiride and glipizide showed no statistically significant association.
