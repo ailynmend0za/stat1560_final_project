@@ -7,7 +7,7 @@ This project aims to assess the efficacy of diabetes treatments in patients with
 # Motivation & Research Question 
 Diabetes mellitus (more commonly known as diabetes) is a chronic human disease that causes dysregulated glucose (blood sugar) levels and can lead to a variety of symptoms (e.g., unintended weight changes, visual disturbances, increased hunger, and increased fatigue). Diabetes is very prevalent, as around 589 million adults are diagnosed with diabetes worldwide, with an estimate that the total number of diabetes diagnoses will increase to around 853 million by 2050.[^1]
 
-Diabetes is complex, with symptoms varying across patients, and this increases the range of known and potential treatments for diabetes patients. Therefore, it is important to assess the efficacy of different treatments (relative to patient demographics) to better interpret treatment specificity, distribution, and maximize ethicality.
+Diabetes is complex, with symptoms varying across patients, and this increases the range of known and potential treatments for diabetes patients. Therefore, it is important to assess the efficacy of different treatments (relative to patient demographics) to better interpret treatment specificity and distribution.
 
 Given this information, the corresponding research question goes as follows: 
 - In patients diagnosed with type 2 diabetes, how does the efficacy of different, targeted treatments vary across racial groups?
