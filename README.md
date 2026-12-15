@@ -50,7 +50,6 @@ For the simulation in diabetes_functions_testing.R, test_that() was used to veri
 
 
 
-
 Fisher’s Exact Test: Metformin was found to have a statistically significant (p-value < 0.05) association with normal maximum glucose serum and A1C levels (after treatment); however, glimepiride and glipizide showed no statistically significant association.
 
 Chi-Squared: There is a statistically significant association (p-value < 0.05) between race and normal maximum glucose serum and A1C levels (after treatment). 
@@ -61,7 +60,7 @@ Some limitations of statistical analyses include (but are not limited to):
 
 # Future Directions
 Future directions should focus on additional mathematical testing (e.g., logistic regression) in order to control potential confounding variables, account for covariates, and maximize validity of findings. Moreover, future directions should focus on developing more rigorous simulations for better assessment of data,
-conducting studies with more distributed groupings of race/categorical outcomes, and stronger indicators of measuring drug efficacy.
+conducting studies with more distributed groupings of race/categorical outcomes, and stronger indicators for measuring drug efficacy.
 
 # References 
 [^1] International Diabetes Federation. Global. Diabetes Atlas. April 4, 2025. Accessed November 21, 2026. https://diabetesatlas.org/data-by-location/global/
