@@ -60,34 +60,34 @@ clean_diabetic_df <- diabetic_df %>%
 empirical_glu_plot <- ggplot(clean_diabetic_df, 
                              aes(x = race, 
                             fill = max_glu_serum_cateogries)) +
-  geom_bar(position = "fill") +
+  geom_bar(position = "fill", width = 0.7, 
+           color = "lightcoral", linewidth = 0.3) +
   labs(
-    title = "Empirical Maximum Glucose Serum Level Distribution 
-    by Patient Racial Group",
+title = "Empirical Maximum Glucose Serum Level Distribution by Patient Racial Group",
     x = "Patient Racial Group",
     y = "Proportion of Patients",
     fill = "Maximum Glucose Serum Status"
   ) +
-  theme_minimal()
+  theme_minimal(base_size = 12) 
 
 ggsave("analysis/empirical_glu_by_race.png", 
        empirical_glu_plot, width = 8, height = 5)
 
 # plotting empirical A1C data w/ ggplot
-empirical_a1c_plot <- ggplot(clean_diabetic_df, 
+empirical_A1C_plot <- ggplot(clean_diabetic_df, 
                              aes(x = race, 
                                  fill = A1C_categories)) +
-  geom_bar(position = "fill") +
-  labs(title = "Empirical Maximum Glucose Serum Level Distribution 
-    by Patient Racial Group",
+  geom_bar(position = "fill", width = 0.7, 
+           color = "lightblue", linewidth = 0.3) +
+  labs(title = "Empirical A1C Status Distribution by Patient Racial Group",
     x = "Patient Racial Group",
     y = "Proportion of Patients",
-    fill = "Maximum Glucose Serum Status"
+    fill = "A1C Status"
   ) +
-  theme_minimal()
+  theme_minimal(base_size = 12)
 
-ggsave("analysis/empirical_glu_by_race.png", 
-       empirical_glu_plot, width = 8, height = 5)
+ggsave("analysis/empirical_A1C_by_race.png", 
+       empirical_A1C_plot, width = 8, height = 5)
 
 # chi-square analysis of empirical glu and A1C data
 glu_serum_chi_sq <- chisq.test(table(clean_diabetic_df$race, 
@@ -119,7 +119,6 @@ glu_serum_glip_fisher <- fisher.test(table(clean_diabetic_df$glipizide_treated,
                                      simulate.p.value = TRUE)
 
 # tidying data
-
 empirical_hypothesis_tests <- 
   bind_rows(tidy(glu_serum_chi_sq) %>% 
             mutate(test = "Chi-Square: Race vs Max Glucose Serum"),
@@ -222,7 +221,7 @@ run_pooled_and_stratified_tests <- function(df, outcome_col,
     analysis_level = "Pooled",
     stratum_label = "All (Pooled)",
     outcome_label = outcome_label,
-    A = A
+    B = B
   )
   
   stratified_result <- df %>%
@@ -233,7 +232,7 @@ run_pooled_and_stratified_tests <- function(df, outcome_col,
         analysis_level = "Stratified",
         stratum_label = as.character(.y$diabetes_treatment),
         outcome_label = outcome_label,
-        A = A
+        B = B
       )
     }) %>%
     ungroup()
