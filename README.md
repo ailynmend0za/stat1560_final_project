@@ -7,17 +7,19 @@ Assessment of Diabetes Treatment Efficacy Across Race in Type 2 Diabetes Patient
 This project aims to assess the efficacy of diabetes treatments in patients with type 2 diabetes. 
 
 # Motivation & Research Question 
-Diabetes mellitus (more commonly known as diabetes) is a chronic human disease that causes dysregulated glucose (blood sugar) levels and can lead to a variety of symptoms (e.g., unintended weight changes, visual disturbances, increased hunger, and increased fatigue). Diabetes is very prevalent, as around 589 million adults are diagnosed with diabetes worldwide, with an estimate that the total number of diabetes diagnoses will increase to around 853 million by 2050.1 Diabetes is complex because its symptoms vary across patients, which increases the range of known and potential treatments for patients with diabetes. Therefore, it is important to assess the efficacy of different treatments (relative to patient demographics) to better interpret treatment specificity, distribution, and maximize ethicality.
+Diabetes mellitus (more commonly known as diabetes) is a chronic human disease that causes dysregulated glucose (blood sugar) levels and can lead to a variety of symptoms (e.g., unintended weight changes, visual disturbances, increased hunger, and increased fatigue). Diabetes is very prevalent, as around 589 million adults are diagnosed with diabetes worldwide, with an estimate that the total number of diabetes diagnoses will increase to around 853 million by 2050. 
+
+Diabetes is complex, with symptoms varying across patients, and this increases the range of known and potential treatments for diabetes patients. Therefore, it is important to assess the efficacy of different treatments (relative to patient demographics) to better interpret treatment specificity, distribution, and maximize ethicality.
 
 Given this information, the corresponding research question goes as follows:
-In patients diagnosed with diabetes, how does the efficacy of different treatments vary across race? 
+In patients diagnosed with type 2 diabetes, how does the efficacy of different, targeted treatments vary across racial groups?
 
-NOTE: The variables regarding this research question are primarily categorical. Therefore, to test the efficacy of different treatments relative to race, statistical tests (e.g., Chi-square analysis and Fisher’s exact test) will be conducted.
+NOTE: The variables regarding this research question are primarily categorical. Therefore, to test the efficacy of different treatments relative to race, statistical tests (e.g., Chi-squared analysis and Fisher’s exact test) will be conducted.
 
 # Data & Data Cleaning Process
 The primary data source for this project is the diabetic_data.csv file provided (from the STAT1560 Canvas (Using R for Data Analysis)). Variables of interest from diabetic_data.csv will be extracted into a clean data frame. After cleaning, a pipeline will be developed to tidy the data for effective visualization, statistical analysis, and interpretation. (The flow through of this pipeline can be found in the Programming Design Section of this README.)
 
-NOTE: It should be noted that “treatment efficacy” relative to patient demographics and treatment will be represented through maximum glucose serum levels and hemoglobin A1C (HbA1C) levels (which are all provided in the diabetic_data.csv file). 
+NOTE: It should be clarified that “treatment efficacy” relative to patient demographics and treatment will be represented through maximum glucose serum levels and hemoglobin A1C (HbA1C) levels (which are all provided in the diabetic_data.csv file). 
  
 # Programming Design
 diabetes_data.csv -> diabetes_treatments_functions.R 
