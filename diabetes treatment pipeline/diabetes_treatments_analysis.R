@@ -10,7 +10,6 @@
 library(readr)
 library(dplyr)
 library(ggplot2)
-library(purrr)
 library(broom)
 library(tidyverse)
 
