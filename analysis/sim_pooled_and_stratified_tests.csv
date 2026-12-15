@@ -1,0 +1,19 @@
+"outcome","analysis_level","stratum","test_type","statistic","parameter","p.value","method"
+"A1C_controlled","Pooled","All (Pooled)","Chi-Square",75.4094221196162,4,1.63235973896911e-15,"Pearson's Chi-squared test"
+"A1C_controlled","Pooled","All (Pooled)","Fisher Exact (simulated)",NA,NA,0.000499750124937531,"Fisher's Exact Test for Count Data with simulated p-value
+	 (based on 2000 replicates)"
+"A1C_controlled","Stratified","0","Chi-Square",3.50624571489726,4,0.476929305521294,"Pearson's Chi-squared test"
+"A1C_controlled","Stratified","0","Fisher Exact (simulated)",NA,NA,0.455272363818091,"Fisher's Exact Test for Count Data with simulated p-value
+	 (based on 2000 replicates)"
+"A1C_controlled","Stratified","1","Chi-Square",131.821503374898,4,1.58788904651044e-27,"Pearson's Chi-squared test"
+"A1C_controlled","Stratified","1","Fisher Exact (simulated)",NA,NA,0.000499750124937531,"Fisher's Exact Test for Count Data with simulated p-value
+	 (based on 2000 replicates)"
+"max_glu_serum_controlled","Pooled","All (Pooled)","Chi-Square",130.716557127847,4,2.73624754059721e-27,"Pearson's Chi-squared test"
+"max_glu_serum_controlled","Pooled","All (Pooled)","Fisher Exact (simulated)",NA,NA,0.000499750124937531,"Fisher's Exact Test for Count Data with simulated p-value
+	 (based on 2000 replicates)"
+"max_glu_serum_controlled","Stratified","0","Chi-Square",3.55498296449031,4,0.469567459750111,"Pearson's Chi-squared test"
+"max_glu_serum_controlled","Stratified","0","Fisher Exact (simulated)",NA,NA,0.478260869565217,"Fisher's Exact Test for Count Data with simulated p-value
+	 (based on 2000 replicates)"
+"max_glu_serum_controlled","Stratified","1","Chi-Square",183.048171533304,4,1.6513890205559e-38,"Pearson's Chi-squared test"
+"max_glu_serum_controlled","Stratified","1","Fisher Exact (simulated)",NA,NA,0.000499750124937531,"Fisher's Exact Test for Count Data with simulated p-value
+	 (based on 2000 replicates)"
