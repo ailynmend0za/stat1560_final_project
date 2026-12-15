@@ -1,3 +1,5 @@
+# STAT1560: Using R for Data Analysis
+
 # Project Title
 Assessment of Diabetes Treatment Efficacy Across Race in Type 2 Diabetes Patients
 
@@ -7,13 +9,13 @@ This project aims to assess the efficacy of diabetes treatments in patients with
 # Motivation & Research Question 
 Diabetes mellitus (more commonly known as diabetes) is a chronic human disease that causes dysregulated glucose (blood sugar) levels and can lead to a variety of symptoms (e.g., unintended weight changes, visual disturbances, increased hunger, and increased fatigue). Diabetes is very prevalent, as around 589 million adults are diagnosed with diabetes worldwide, with an estimate that the total number of diabetes diagnoses will increase to around 853 million by 2050.1 Diabetes is complex because its symptoms vary across patients, which increases the range of known and potential treatments for patients with diabetes. Therefore, it is important to assess the efficacy of different treatments (relative to patient demographics) to better interpret treatment specificity, distribution, and maximize ethicality.
 
-Given this information, the corresponding research goes as follows:
+Given this information, the corresponding research question goes as follows:
 In patients diagnosed with diabetes, how does the efficacy of different treatments vary across race? 
 
-NOTE: The variables regarding this research question are primarily categorical. Therefore, to test the efficacy of different treatments relative to race, statistical tests, such as Chi-square analysis and Fisher’s exact test, will be conducted.
+NOTE: The variables regarding this research question are primarily categorical. Therefore, to test the efficacy of different treatments relative to race, statistical tests (e.g., Chi-square analysis and Fisher’s exact test) will be conducted.
 
 # Data & Data Cleaning Process
-The primary data source for this project is the diabetic_data.csv file provided (from the STAT1560 Canvas (Using R for Data Analysis)). Variables of interest from diabetic_data.csv will be extracted into a clean data frame. After cleaning, a pipeline will be developed to tidy the data for effective visualization, statistical analysis, and interpretation. (The flow through of this pipeline can be found in the Programming Design Section.)
+The primary data source for this project is the diabetic_data.csv file provided (from the STAT1560 Canvas (Using R for Data Analysis)). Variables of interest from diabetic_data.csv will be extracted into a clean data frame. After cleaning, a pipeline will be developed to tidy the data for effective visualization, statistical analysis, and interpretation. (The flow through of this pipeline can be found in the Programming Design Section of this README.)
 
 NOTE: It should be noted that “treatment efficacy” relative to patient demographics and treatment will be represented through maximum glucose serum levels and hemoglobin A1C (HbA1C) levels (which are all provided in the diabetic_data.csv file). 
  
@@ -21,7 +23,13 @@ NOTE: It should be noted that “treatment efficacy” relative to patient demog
 diabetes_data.csv -> diabetes_treatments_functions.R 
 from diabetes_treatments_functions.R –> diabetes_treatments_analysis.R and diabetes_treatments_testing.R
 
-# Reproducibility 
+# Libraries
+The follow R libraries used for each .R script of the pipeline:
+- diabetes_treatments_functions.R: readr, tidyverse, dplyr, gtsummary, gt
+- diabetes_treatments_testing.R: readr, dplyr, testthat
+- diabetes_treatments_analysis.R: readr, tidyverse, dplyr, ggplot2, broom
+
+# Reproducibility (Simulation)
 Variable treatment efficacy (across racial groups) can be masked or lost when analyzed solely at the population level. Therefore, it is important to use simulations to better establish and interpret findings. 
 
 Components of this simulation include:
@@ -29,19 +37,17 @@ Components of this simulation include:
 - Usage of random seed for reproducibility and sensitivity testing 
 - Usage of rbinom() to generate/simulate binary outcomes (0; 1) from a binomial distribution
 - Usage of race- and treatment-dependent success probabilities to introduce heterogeneity and random sampling
-- Usage of prob = prob_success for maximum glucose serum and A1C levels to properly evaluate drug efficacy (i.e., normal (controlled) levels)
-        - controlled = 1 
+- Usage of prob = prob_success for maximum glucose serum and A1C levels to properly evaluate drug efficacy (i.e., normal (controlled) levels, where controlled = 1)
 
 # Tests and Checks
 
 
 # Results & Interpretation
-Fisher’s: Metformin was found to have a statistically significant (p-value < 0.05) association with normal maximum glucose serum and A1C levels (after treatment); however, glimepiride and glipizide showed no statistically significant association.
-Chi-squared: There is a statistically significant association (p-value < 0.05) between race and normal maximum glucose serum and A1C levels (after treatment).
+Fisher’s Exact Test: Metformin was found to have a statistically significant (p-value < 0.05) association with normal maximum glucose serum and A1C levels (after treatment); however, glimepiride and glipizide showed no statistically significant association.
+Chi-Squared: There is a statistically significant association (p-value < 0.05) between race and normal maximum glucose serum and A1C levels (after treatment).
   Limitations of both statistical analyses include:
   - Sample imbalances (e.g., uneven distribution of racial groups).
-  - Limited reference data (as I simply extracted the original .csv file from Canvas).
-Simulations of data are practical for analysis and reproducibility of data.
+  - Limited reference data (the original .csv file was extracted from Canvas without any background on the purpose of the study).
 
 # Future Directions
 Future directions should focus on additional mathematical testing (e.g., logistic regression) in order to control potential confounding variables, account for covariates, and maximize validity of findings. Moreover, future directions should focus on developing more rigorous simulations for better assessment of data,
