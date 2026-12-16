@@ -48,7 +48,9 @@ For the simulation in diabetes_functions_testing.R, test_that() was used to veri
 # Results & Interpretations
 
 ## Raw (Empirical) Data Graph
+![image_alt](https://github.com/ailynmend0za/stat1560_final_project/blob/8434c65b8ca8fc5fdac8c07b9c20ac1b7a1f031c/analysis/empirical_max_glu_serum_.png)
 
+![image_alt](https://github.com/ailynmend0za/stat1560_final_project/blob/8434c65b8ca8fc5fdac8c07b9c20ac1b7a1f031c/analysis/empirical_a1c_by_race.png)
 
 ## Raw (Empirical) Data Statistical Analysis Results
 ![image_alt](https://github.com/ailynmend0za/stat1560_final_project/blob/7e8dfe74e34147568664874971e9b599512cc25f/empirical_stat_results.jpg)
@@ -60,15 +62,12 @@ Chi-Squared:
 - There is a statistically significant association (p-value < 0.05) between race and normal maximum glucose serum and A1C levels (after treatment).
 - High statistic indicates observed counts differ very sharply from what is expected from the null hypothesis. 
 
-## Raw (Empirical) Data Graph
+## Simulated Data Graph
+![image_alt](https://github.com/ailynmend0za/stat1560_final_project/blob/8434c65b8ca8fc5fdac8c07b9c20ac1b7a1f031c/analysis/glu_simulation_efficacy_plot.png)
+![image_alt](https://github.com/ailynmend0za/stat1560_final_project/blob/8434c65b8ca8fc5fdac8c07b9c20ac1b7a1f031c/analysis/A1C_simulation_efficacy_plot.png)
 
-## Raw (Empirical) Data Statistical Analysis Results
-Fisher’s Exact Test:
-- Metformin was found to have a statistically significant (p-value < 0.05) association with normal maximum glucose serum and A1C levels (after treatment); however, glimepiride and glipizide showed no statistically significant association.
-
-Chi-Squared: 
-- There is a statistically significant association (p-value < 0.05) between race and normal maximum glucose serum and A1C levels (after treatment).
-- High statistic indicates observed counts differ very sharply from what is expected from the null hypothesis.
+## Simulated Data Statistical Analysis Results
+![image_alt](https://github.com/ailynmend0za/stat1560_final_project/blob/8434c65b8ca8fc5fdac8c07b9c20ac1b7a1f031c/simulation_stat_results.jpg)
 
 # Future Directions
 Future directions should focus on additional mathematical testing (e.g., logistic regression) in order to control potential confounding variables, account for covariates, and maximize validity of findings. Moreover, future directions should focus on developing more rigorous simulations for better assessment of data,
