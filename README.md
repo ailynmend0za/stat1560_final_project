@@ -69,6 +69,12 @@ Chi-Squared:
 ## Simulated Data Statistical Analysis Results
 ![image_alt](https://github.com/ailynmend0za/stat1560_final_project/blob/8434c65b8ca8fc5fdac8c07b9c20ac1b7a1f031c/simulation_stat_results.jpg)
 
+Fisher’s Exact Test:
+- Stratum 1 from the pooled data (controlled/normal) maximum glucose serum and A1C levels show statistically significant associations (p-value < 0.001). Stratum 0 (not controlled) shows no significant association (pooled data).
+
+Chi-Squared: 
+- Stratum 1 (controlled/normal) from the pooled data show strong statistical significance (p-value < 0.001). Stratum 0 shows no significant association. (Similar results to the Fisher's Exact Test.)
+
 # Future Directions
 Future directions should focus on additional mathematical testing (e.g., logistic regression) in order to control potential confounding variables, account for covariates, and maximize validity of findings. Moreover, future directions should focus on developing more rigorous simulations for better assessment of data,
 conducting studies with more distributed groupings of race/categorical outcomes, and stronger indicators for measuring drug efficacy.
